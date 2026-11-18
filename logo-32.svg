@@ -1,0 +1,32 @@
+<svg width="32" height="32" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#13264d"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="leftFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="rightFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#3730a3"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="118" fill="url(#bgGlow)" stroke="url(#rimGrad)" stroke-width="6"/>
+  <circle cx="128" cy="128" r="106" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="1.5"/>
+  <path d="M128 36 L54 64 V128 L128 214 Z" fill="url(#leftFacet)"/>
+  <path d="M128 36 L202 64 V128 L128 214 Z" fill="url(#rightFacet)"/>
+  <path d="M128 46 L64 70 V126 L128 200 L192 126 V70 Z" fill="#070d1a" opacity="0.82"/>
+  <path d="M128 64 L176 172 H154 L128 112 L102 172 H80 Z" fill="url(#coreGrad)"/>
+  <path d="M128 124 L142 140 L128 156 L114 140 Z" fill="url(#rimGrad)"/>
+</svg>
