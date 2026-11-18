@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aegis Shield AI ($AIS) — Decentralized Cybersecurity & Multimodal AI</title>
+  <meta name="description" content="Aegis Shield AI ($AIS) is a next-generation decentralized cybersecurity and multimodal AI intelligence bot on BNB Smart Chain." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --primary: #38bdf8;
+      --accent: #6366f1;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #0f1f3d 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
+    .nav-links a { color: var(--muted); transition: 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .lang-btn {
+      background: var(--card); color: var(--primary); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+
+    .hero { text-align: center; padding: 80px 0 60px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 18px; color: #fff; }
+    .hero p { max-width: 720px; margin: 0 auto 30px; color: var(--muted); font-size: 1.1rem; }
+
+    .cta-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+    .btn {
+      padding: 12px 24px; border-radius: 10px; font-weight: 700; display: inline-flex;
+      align-items: center; gap: 8px; transition: 0.2s; cursor: pointer; border: none; font-size: 0.95rem;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; }
+    .btn-outline { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+
+    .contract-box {
+      display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+      background: var(--card); border: 1px solid var(--border); padding: 12px 18px; border-radius: 12px;
+      font-family: monospace; font-size: 0.9rem;
+    }
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.15); color: var(--primary); border: none;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 700;
+    }
+
+    section { padding: 60px 0; border-top: 1px solid var(--border); }
+    .sec-title { text-align: center; font-size: 2rem; margin-bottom: 12px; color: #fff; }
+    .sec-sub { text-align: center; color: var(--muted); max-width: 650px; margin: 0 auto 40px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .card h3 { color: #fff; margin-bottom: 10px; font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-align: center; }
+    .stat .val { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin-top: 6px; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 14px 18px; text-align: start; border-bottom: 1px solid var(--border); }
+    th { background: rgba(255,255,255,0.03); color: #fff; }
+    td { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 16px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">🛡️ Aegis Shield AI <span style="color:var(--primary)">($AIS)</span></div>
+    <nav class="nav-links">
+      <a href="#features" data-en="Features" data-ar="المميزات">Features</a>
+      <a href="#tokenomics" data-en="Tokenomics" data-ar="الاقتصاديات">Tokenomics</a>
+      <a href="#burn" data-en="Burn Protocol" data-ar="آلية الحرق">Burn Protocol</a>
+      <a href="#roadmap" data-en="Roadmap" data-ar="خارطة الطريق">Roadmap</a>
+      <a href="#contact" data-en="Contact" data-ar="التواصل">Contact</a>
+    </nav>
+    <button class="lang-btn" onclick="toggleLang()">العربية</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" style="border-top:none;">
+    <span class="badge" data-en="BNB Smart Chain (BEP-20) • Multimodal AI & Web3 Security" data-ar="شبكة BNB Smart Chain • ذكاء اصطناعي متعدد الأنماط وأمن سيبراني">
+      BNB Smart Chain (BEP-20) • Multimodal AI & Web3 Security
+    </span>
+    <h1 data-en="Next-Generation Cybersecurity & AI Assistant Inside Telegram" data-ar="الجيل القادم من الأمن السيبراني والذكاء الاصطناعي داخل تيليغرام">
+      Next-Generation Cybersecurity & AI Assistant Inside Telegram
+    </h1>
+    <p data-en="Aegis Shield AI ($AIS) combines multimodal AI engines, smart contract & phishing link scanning, PDF analysis, and code debugging directly inside Telegram — powered by a deflationary $AIS utility ecosystem." data-ar="يجمع مشروع Aegis Shield AI ($AIS) بين محركات الذكاء الاصطناعي، فحص الروابط والعقود الذكية، تلخيص ملفات PDF، وتصحيح الأكواد مباشرة داخل تيليغرام عبر اقتصاد انكماشي لعملة $AIS.">
+      Aegis Shield AI ($AIS) combines multimodal AI engines, smart contract & phishing link scanning, PDF analysis, and code debugging directly inside Telegram — powered by a deflationary $AIS utility ecosystem.
+    </p>
+
+    <div class="cta-group">
+      <a class="btn btn-primary" href="https://t.me/AegisShieldAI_bot" target="_blank" rel="noopener" data-en="Launch Telegram Bot" data-ar="تشغيل البوت على تيليغرام">Launch Telegram Bot</a>
+      <a class="btn btn-outline" href="https://pancakeswap.finance/swap?outputCurrency=0x30eE279DDfa98F25055E017F2B5edc218FFD9d80" target="_blank" rel="noopener" data-en="Buy on PancakeSwap" data-ar="الشراء عبر PancakeSwap">Buy on PancakeSwap</a>
+      <a class="btn btn-outline" href="https://t.me/aegisshieldofficial" target="_blank" rel="noopener" data-en="Official Telegram" data-ar="قناة تيليغرام الرسمية">Official Telegram</a>
+    </div>
+
+    <div class="contract-box">
+      <span data-en="Contract:" data-ar="العقد:">Contract:</span>
+      <span id="ca">0x30eE279DDfa98F25055E017F2B5edc218FFD9d80</span>
+      <button class="copy-btn" onclick="copyCA()" id="copyBtn">Copy</button>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 class="sec-title" data-en="4 Core AI & Security Engines" data-ar="المحركات الذكية الأربعة للنظام">4 Core AI & Security Engines</h2>
+    <p class="sec-sub" data-en="24/7 cloud-hosted multimodal intelligence built for Web3 security, research, and developer productivity." data-ar="بيئة سحابية تعمل على مدار الساعة لحماية المستخدمين ورفع الإنتاجية داخل تيليغرام.">
+      24/7 cloud-hosted multimodal intelligence built for Web3 security, research, and developer productivity.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3 data-en="🔍 Cyber & Link Scanner" data-ar="🔍 درع الأمن السيبراني">🔍 Cyber & Link Scanner</h3>
+        <p data-en="Real-time scanning for suspicious URLs, phishing attempts, and smart contract risks to protect digital assets." data-ar="فحص فوري للروابط المشبوهة، التصيد الاحتيالي، وتحليل سلامة العقود الذكية لتقليل مخاطر سرقة الأصول.">
+          Real-time scanning for suspicious URLs, phishing attempts, and smart contract risks to protect digital assets.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="📝 Smart Document Summarizer" data-ar="📝 المحلل الفائق للمستندات">📝 Smart Document Summarizer</h3>
+        <p data-en="Instant reading and executive summarization of large PDF files, whitepapers, and technical reports." data-ar="قراءة ملفات PDF الضخمة والتقارير والأوراق البيضاء واستخلاص النتائج والقرارات بضغطة زر.">
+          Instant reading and executive summarization of large PDF files, whitepapers, and technical reports.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="💻 Cyber Coder & Debugger" data-ar="💻 المبرمج السيبراني">💻 Cyber Coder & Debugger</h3>
+        <p data-en="Smart contract engineering and instant bug detection from code snippets or uploaded screenshots." data-ar="هندسة البرمجيات، كتابة العقود الذكية، وتصحيح الأخطاء البرمجية من الكود أو لقطات الشاشة.">
+          Smart contract engineering and instant bug detection from code snippets or uploaded screenshots.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="✍️ Growth & Copywriting" data-ar="✍️ المساعد التسويقي">✍️ Growth & Copywriting</h3>
+        <p data-en="Professional marketing campaign creation, high-impact social copy, and project launch strategies." data-ar="كتابة حملات تسويقية احترافية ونصوص إعلانية سريعة الانتشار واستراتيجيات إطلاق المشاريع.">
+          Professional marketing campaign creation, high-impact social copy, and project launch strategies.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tokenomics">
+    <h2 class="sec-title" data-en="Tokenomics ($AIS)" data-ar="اقتصاديات العملة ($AIS)">Tokenomics ($AIS)</h2>
+    <p class="sec-sub" data-en="Fixed hard cap supply with zero ability to mint new tokens." data-ar="معروض ثابت تماماً مستوحى من ندرة البيتكوين بدون أي إمكانية لطباعة عملات جديدة.">
+      Fixed hard cap supply with zero ability to mint new tokens.
+    </p>
+    <div class="stats-grid">
+      <div class="stat"><div data-en="Token Name" data-ar="اسم العملة">Token Name</div><div class="val">Aegis Shield AI</div></div>
+      <div class="stat"><div data-en="Symbol" data-ar="الرمز">Symbol</div><div class="val">$AIS</div></div>
+      <div class="stat"><div data-en="Total Supply" data-ar="إجمالي المعروض">Total Supply</div><div class="val">21,000,000</div></div>
+      <div class="stat"><div data-en="Network" data-ar="الشبكة">Network</div><div class="val">BSC (BEP-20)</div></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th data-en="Share" data-ar="النسبة">Share</th>
+          <th data-en="Allocation" data-ar="الكمية">Allocation</th>
+          <th data-en="Purpose" data-ar="الغرض">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>45%</strong></td><td>9,450,000 AIS</td><td data-en="Public Liquidity on PancakeSwap" data-ar="سيولة التداول العامة على PancakeSwap">Public Liquidity on PancakeSwap</td></tr>
+        <tr><td><strong>20%</strong></td><td>4,200,000 AIS</td><td data-en="Community Airdrop & Referral Rewards" data-ar="مكافآت المجتمع والإحالات">Community Airdrop & Referral Rewards</td></tr>
+        <tr><td><strong>15%</strong></td><td>3,150,000 AIS</td><td data-en="Cloud Infrastructure & Development Treasury" data-ar="خزينة التطوير وتوسعة السيرفرات السحابية">Cloud Infrastructure & Development Treasury</td></tr>
+        <tr><td><strong>10%</strong></td><td>2,100,000 AIS</td><td data-en="Marketing, Partnerships & CEX Listings" data-ar="التسويق والشراكات وإدراج المنصات">Marketing, Partnerships & CEX Listings</td></tr>
+        <tr><td><strong>10%</strong></td><td>2,100,000 AIS</td><td data-en="Core Team & Founders" data-ar="حصة الفريق المؤسس">Core Team & Founders</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="burn">
+    <h2 class="sec-title" data-en="Utility & Deflationary Burn Protocol" data-ar="نموذج الاستخدام وبروتوكول الحرق">Utility & Deflationary Burn Protocol</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 data-en="Bot Subscriptions" data-ar="باقات استخدام البوت">Bot Subscriptions</h3>
+        <p data-en="Starter Plan: 5 AIS for 50 AI queries. Unlimited VIP Plan: 50 AIS for 30 days of unrestricted access." data-ar="باقة البداية: 5 AIS مقابل 50 استعلاماً ذكياً. باقة VIP: 50 AIS لاشتراك شهري مفتوح (30 يوماً).">
+          Starter Plan: 5 AIS for 50 AI queries. Unlimited VIP Plan: 50 AIS for 30 days of unrestricted access.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="50% Revenue Burn" data-ar="حرق 50% من العوائد">50% Revenue Burn</h3>
+        <p data-en="50% of all bot subscription revenues are periodically sent to the dead burn address until supply reduces from 21M to 10.5M AIS." data-ar="يتم إرسال 50% من عوائد اشتراكات البوت دورياً للمحفظة الميتة حتى ينخفض المعروض من 21 مليون إلى 10.5 مليون AIS.">
+          50% of all bot subscription revenues are periodically sent to the dead burn address until supply reduces from 21M to 10.5M AIS.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="Sustainable Infrastructure" data-ar="تغطية البنية السحابية">Sustainable Infrastructure</h3>
+        <p data-en="30% of revenues fund AI APIs & cloud servers, while 20% supports project expansion and treasury." data-ar="30% لتغطية رسوم معالجات الذكاء الاصطناعي والسيرفرات، و20% خزينة استثمارية لتوسعة المشروع.">
+          30% of revenues fund AI APIs & cloud servers, while 20% supports project expansion and treasury.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <h2 class="sec-title" data-en="Strategic Roadmap" data-ar="خارطة الطريق الاستراتيجية">Strategic Roadmap</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Q4 2026 — Foundation ✅</h3>
+        <p data-en="BSC smart contract deployment, 24/7 Telegram bot launch, referral system, and PancakeSwap BNB/AIS liquidity." data-ar="نشر العقد الذكي، إطلاق بوت تيليغرام 24/7، نظام الإحالات، وتوفير السيولة على PancakeSwap.">
+          BSC smart contract deployment, 24/7 Telegram bot launch, referral system, and PancakeSwap BNB/AIS liquidity.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Q1 2027 — Security & Growth</h3>
+        <p data-en="Honeypot & Rugpull scanner inside bot, BscScan token verification, CoinMarketCap & CoinGecko applications." data-ar="رادار فحص الاحتيال والعقود الملغومة، توثيق BscScan، والتقديم على CoinMarketCap وCoinGecko.">
+          Honeypot & Rugpull scanner inside bot, BscScan token verification, CoinMarketCap & CoinGecko applications.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Q2 2027 — Mini App & Staking</h3>
+        <p data-en="Aegis Telegram Mini App, Aegis Sentinel anti-drainer transaction simulation, and internal Staking Pool." data-ar="إطلاق تطبيق تيليغرام المصغر، درع المعاملات الاستباقي Aegis Sentinel، وفتح مسبح الستاكينغ.">
+          Aegis Telegram Mini App, Aegis Sentinel anti-drainer transaction simulation, and internal Staking Pool.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Q3–Q4 2027 — CEX & Web Suite</h3>
+        <p data-en="Centralized exchange listings, standalone web AI dashboard, and first major supply burn milestone." data-ar="الإدراج في منصات مركزية، إطلاق واجهة الويب المستقلة، وإتمام أول مرحلة كبرى لحرق العملات.">
+          Centralized exchange listings, standalone web AI dashboard, and first major supply burn milestone.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <h3 style="color:#fff; margin-bottom:8px;">Aegis Shield AI ($AIS)</h3>
+    <p>Official Contact Email: <a href="mailto:contact@aegisshieldai.com">contact@aegisshieldai.com</a></p>
+    <div class="footer-links">
+      <a href="https://t.me/aegisshieldofficial" target="_blank" rel="noopener">Telegram Channel</a>
+      <a href="https://t.me/AegisShieldAI_bot" target="_blank" rel="noopener">Telegram Bot</a>
+      <a href="https://bscscan.com/token/0x30eE279DDfa98F25055E017F2B5edc218FFD9d80" target="_blank" rel="noopener">BscScan Contract</a>
+      <a href="https://pancakeswap.finance/swap?outputCurrency=0x30eE279DDfa98F25055E017F2B5edc218FFD9d80" target="_blank" rel="noopener">PancakeSwap</a>
+    </div>
+    <p style="font-size:0.8rem; max-width:750px; margin:14px auto 0;">
+      Legal Disclaimer: $AIS is a digital utility token providing access to Aegis Shield AI tools and cloud services, not shares or financial securities. Digital assets carry market volatility risks.
+    </p>
+  </div>
+</footer>
+
+<script>
+  let isAr = false;
+  function toggleLang() {
+    isAr = !isAr;
+    document.documentElement.lang = isAr ? 'ar' : 'en';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    document.querySelector('.lang-btn').textContent = isAr ? 'English' : 'العربية';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    });
+  }
+  function copyCA() {
+    navigator.clipboard.writeText(document.getElementById('ca').textContent);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = isAr ? 'تم النسخ!' : 'Copied!';
+    setTimeout(() => btn.textContent = isAr ? 'نسخ' : 'Copy', 2000);
+  }
+</script>
+</body>
+</html>
