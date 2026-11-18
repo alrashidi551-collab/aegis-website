@@ -37,7 +37,6 @@
       padding: 14px 0; gap: 16px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: #fff; }
-    .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
     .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
     .nav-links a { color: var(--muted); transition: 0.2s; }
     .nav-links a:hover { color: #fff; }
@@ -47,11 +46,7 @@
     }
 
     .hero { text-align: center; padding: 70px 0 60px; }
-    .hero-logo { margin: 0 auto 22px; width: 96px; height: 96px; }
-    .hero-logo img {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.35));
-    }
+    .hero-logo { margin: 0 auto 22px; width: 96px; height: 96px; filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.35)); }
     .badge {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
@@ -106,7 +101,22 @@
 <header>
   <div class="container nav">
     <div class="brand">
-      <img src="/logo.svg" alt="Aegis Shield AI Logo" />
+      <svg width="34" height="34" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hbg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#13264d"/><stop offset="100%" stop-color="#050811"/></radialGradient>
+          <linearGradient id="hrim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#818cf8"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+          <linearGradient id="hlf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="hrf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#3730a3"/></linearGradient>
+          <linearGradient id="hcg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+        </defs>
+        <circle cx="128" cy="128" r="118" fill="url(#hbg)" stroke="url(#hrim)" stroke-width="6"/>
+        <circle cx="128" cy="128" r="106" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="1.5"/>
+        <path d="M128 36 L54 64 V128 L128 214 Z" fill="url(#hlf)"/>
+        <path d="M128 36 L202 64 V128 L128 214 Z" fill="url(#hrf)"/>
+        <path d="M128 46 L64 70 V126 L128 200 L192 126 V70 Z" fill="#070d1a" opacity="0.82"/>
+        <path d="M128 64 L176 172 H154 L128 112 L102 172 H80 Z" fill="url(#hcg)"/>
+        <path d="M128 124 L142 140 L128 156 L114 140 Z" fill="url(#hrim)"/>
+      </svg>
       <span>Aegis Shield AI <span style="color:var(--primary)">($AIS)</span></span>
     </div>
     <nav class="nav-links">
@@ -123,7 +133,22 @@
 <main class="container">
   <section class="hero" style="border-top:none;">
     <div class="hero-logo">
-      <img src="/logo.svg" alt="Aegis Shield AI Logo" />
+      <svg width="96" height="96" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="mbg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#13264d"/><stop offset="100%" stop-color="#050811"/></radialGradient>
+          <linearGradient id="mrim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#818cf8"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+          <linearGradient id="mlf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="mrf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#3730a3"/></linearGradient>
+          <linearGradient id="mcg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+        </defs>
+        <circle cx="128" cy="128" r="118" fill="url(#mbg)" stroke="url(#mrim)" stroke-width="6"/>
+        <circle cx="128" cy="128" r="106" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="1.5"/>
+        <path d="M128 36 L54 64 V128 L128 214 Z" fill="url(#mlf)"/>
+        <path d="M128 36 L202 64 V128 L128 214 Z" fill="url(#mrf)"/>
+        <path d="M128 46 L64 70 V126 L128 200 L192 126 V70 Z" fill="#070d1a" opacity="0.82"/>
+        <path d="M128 64 L176 172 H154 L128 112 L102 172 H80 Z" fill="url(#mcg)"/>
+        <path d="M128 124 L142 140 L128 156 L114 140 Z" fill="url(#mrim)"/>
+      </svg>
     </div>
 
     <span class="badge" data-en="BNB Smart Chain (BEP-20) • Multimodal AI & Web3 Security" data-ar="شبكة BNB Smart Chain • ذكاء اصطناعي وأمن سيبراني متكامل">
