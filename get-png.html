@@ -1,1 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DEXTools Logo & Banner</title>
+  <style>
+    body {
+      background: #070b14; color: #fff; font-family: -apple-system, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; gap: 18px; margin: 0; padding: 20px;
+    }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    button {
+      background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff;
+      border: none; padding: 14px 24px; border-radius: 10px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
 
+  <svg id="svg-logo" width="200" height="200" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#13264d"/><stop offset="100%" stop-color="#050811"/></radialGradient>
+      <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#818cf8"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+      <linearGradient id="lf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+      <linearGradient id="rf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#3730a3"/></linearGradient>
+      <linearGradient id="cg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+    </defs>
+    <circle cx="128" cy="128" r="118" fill="url(#bg)" stroke="url(#rim)" stroke-width="6"/>
+    <circle cx="128" cy="128" r="106" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="1.5"/>
+    <path d="M128 36 L54 64 V128 L128 214 Z" fill="url(#lf)"/>
+    <path d="M128 36 L202 64 V128 L128 214 Z" fill="url(#rf)"/>
+    <path d="M128 46 L64 70 V126 L128 200 L192 126 V70 Z" fill="#070d1a" opacity="0.82"/>
+    <path d="M128 64 L176 172 H154 L128 112 L102 172 H80 Z" fill="url(#cg)"/>
+    <path d="M128 124 L142 140 L128 156 L114 140 Z" fill="url(#rim)"/>
+  </svg>
+
+  <div class="btns">
+    <button onclick="downloadLogo()">1. Download Logo (200x200)</button>
+    <button onclick="downloadBanner()">2. Download Banner (600x200)</button>
+  </div>
+
+  <script>
+    function getSvgDataUrl(size) {
+      const svg = document.getElementById('svg-logo').cloneNode(true);
+      svg.setAttribute('width', size);
+      svg.setAttribute('height', size);
+      const data = new XMLSerializer().serializeToString(svg);
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+    }
+
+    function saveCanvas(canvas, filename) {
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function downloadLogo() {
+      const img = new Image();
+      img.onload = function () {
+        const c = document.createElement('canvas');
+        c.width = 200; c.height = 200;
+        c.getContext('2d').drawImage(img, 0, 0, 200, 200);
+        saveCanvas(c, 'aegis-logo-200.png');
+      };
+      img.src = getSvgDataUrl(200);
+    }
+
+    function downloadBanner() {
+      const img = new Image();
+      img.onload = function () {
+        const c = document.createElement('canvas');
+        c.width = 600; c.height = 200;
+        const ctx = c.getContext('2d');
+
+        const bg = ctx.createLinearGradient(0, 0, 600, 200);
+        bg.addColorStop(0, '#070b14');
+        bg.addColorStop(1, '#0f1f3d');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 600, 200);
+
+        const glow = ctx.createRadialGradient(106, 100, 10, 106, 100, 110);
+        glow.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
+        glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 300, 200);
+
+        ctx.drawImage(img, 44, 38, 124, 124);
+
+        ctx.font = 'bold 28px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('Aegis Shield AI ($AIS)', 192, 84);
+
+        ctx.font = '600 16px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('Cybersecurity & Multimodal AI Suite', 192, 118);
+
+        ctx.font = '14px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('BNB Smart Chain (BEP-20)  •  aegisshieldai.com', 192, 148);
+
+        saveCanvas(c, 'aegis-banner-600x200.png');
+      };
+      img.src = getSvgDataUrl(256);
+    }
+  </script>
+</body>
+</html>
