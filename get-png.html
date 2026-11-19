@@ -19,7 +19,7 @@
 </head>
 <body>
 
-  <svg id="svg-logo" width="200" height="200" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <svg id="svg-logo" width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <radialGradient id="bg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#13264d"/><stop offset="100%" stop-color="#050811"/></radialGradient>
       <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#818cf8"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
@@ -42,10 +42,10 @@
   </div>
 
   <script>
-    function getSvgDataUrl(size) {
+    function getSvgDataUrl() {
       const svg = document.getElementById('svg-logo').cloneNode(true);
-      svg.setAttribute('width', size);
-      svg.setAttribute('height', size);
+      svg.setAttribute('width', '256');
+      svg.setAttribute('height', '256');
       const data = new XMLSerializer().serializeToString(svg);
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
     }
@@ -64,10 +64,13 @@
       img.onload = function () {
         const c = document.createElement('canvas');
         c.width = 200; c.height = 200;
-        c.getContext('2d').drawImage(img, 0, 0, 200, 200);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#070b14';
+        ctx.fillRect(0, 0, 200, 200);
+        ctx.drawImage(img, 0, 0, 200, 200);
         saveCanvas(c, 'aegis-logo-200.png');
       };
-      img.src = getSvgDataUrl(200);
+      img.src = getSvgDataUrl();
     }
 
     function downloadBanner() {
@@ -105,7 +108,7 @@
 
         saveCanvas(c, 'aegis-banner-600x200.png');
       };
-      img.src = getSvgDataUrl(256);
+      img.src = getSvgDataUrl();
     }
   </script>
 </body>
